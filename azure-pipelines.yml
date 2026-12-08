@@ -65,14 +65,14 @@ stages:
 
     variables:  
       ANDROID_EMU_NAME: test
-      ANDROID_SDK_ID: system-images;android-29;google_apis_playstore;x86_64
+      ANDROID_SDK_ID: system-images;android-30;google_apis_playstore;x86_64
 
     steps:
     - task: UseNode@1
       displayName: 'Install Node.js'
       inputs:
         versionSource: 'spec'
-        version: '26.x'
+        version: '24.x'
 
     - task: CmdLine@2
       displayName: 'Configure Appium and Android SDK'
@@ -95,7 +95,7 @@ stages:
           $ANDROID_HOME/emulator/emulator -list-avds
 
           echo "Starting emulator"
-          nohup $ANDROID_HOME/emulator/emulator -avd "$(ANDROID_EMU_NAME)" -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -verbose > /dev/null 2>&1 &
+          nohup $ANDROID_HOME/emulator/emulator -avd "$(ANDROID_EMU_NAME)" -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save -no-window -camera-back none -verbose > /dev/null 2>&1 &
           $ANDROID_HOME/platform-tools/adb wait-for-device
           for i in {1..300}; do
             $ANDROID_HOME/platform-tools/adb shell pm list packages >/dev/null 2>&1 && break
