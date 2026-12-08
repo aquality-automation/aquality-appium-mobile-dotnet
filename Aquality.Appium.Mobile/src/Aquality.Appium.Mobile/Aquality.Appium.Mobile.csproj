@@ -14,6 +14,7 @@
     <RepositoryType>git</RepositoryType>
     <PackageTags>appium mobile ios android automation</PackageTags>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
+	<PackageReadmeFile>README.md</PackageReadmeFile>
     <Copyright>Copyright 2026 Aquality Automation</Copyright>
     <IsPackable>true</IsPackable>
   </PropertyGroup>
@@ -46,11 +47,15 @@
       <Pack>True</Pack>
       <PackagePath></PackagePath>
     </None>
+    <None Include="..\..\..\README.md">
+      <Pack>True</Pack>
+      <PackagePath></PackagePath>
+    </None>
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="Appium.WebDriver" Version="9.0.0" />
-    <PackageReference Include="Aquality.Selenium.Core" Version="4.13.0" />
+    <PackageReference Include="Appium.WebDriver" Version="9.1.0" />
+    <PackageReference Include="Aquality.Selenium.Core" Version="4.17.0" />
   </ItemGroup>
 
 </Project>

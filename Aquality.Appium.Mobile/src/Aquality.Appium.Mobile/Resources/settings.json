@@ -1,7 +1,7 @@
 {
   "platformName": "android",
   "isRemote": false,
-  "remoteConnectionUrl": "http://127.0.0.1:4723/wd/hub",
+  "remoteConnectionUrl": "http://127.0.0.1:4723",
   "screensLocation": "<NAME_OF_ASSEMBLY_WITH_SCREENS>",
 
   "driverSettings": {
@@ -24,7 +24,7 @@
   },
   "localServiceSettings": {
     "arguments": {
-      "--allow-insecure": "chromedriver_autodownload"
+      "--allow-insecure": "uiautomator2:chromedriver_autodownload"
     },
     "capabilities": {
     }
