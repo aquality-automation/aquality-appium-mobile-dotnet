@@ -68,6 +68,12 @@ stages:
       ANDROID_SDK_ID: system-images;android-29;google_apis_playstore;x86_64
 
     steps:
+    - task: UseNode@1
+      displayName: 'Install Node.js'
+      inputs:
+        versionSource: 'spec'
+        version: '26.x'
+
     - task: CmdLine@2
       displayName: 'Configure Appium and Android SDK'
       timeoutInMinutes: 15
@@ -103,7 +109,7 @@ stages:
           echo "Emulator started"
 
           echo "Installing Appium"
-          npm install -g appium@2
+          npm install -g appium@4
           ln -fs /usr/local/lib/node_modules/appium/build/lib/main.js /usr/local/bin/appium
           chmod +x /usr/local/bin/appium
           export PATH=$PATH:/usr/local/bin/appium
@@ -111,24 +117,19 @@ stages:
           echo "Appium installed"
 
           echo "Installing UIA2 driver"
-          appium driver install uiautomator2@4
+          appium driver install uiautomator2
           appium driver list
           echo "UIA2 driver installed"
 
-          echo "Installing and Running Appium doctor"
-          npm install -g request@2.34.0
-          npm install @appium/doctor -g
-          ln -fs /usr/local/lib/node_modules/appium-doctor/appium-doctor.js /usr/local/bin/appium-doctor
-          chmod +x /usr/local/bin/appium-doctor
-          export PATH=$PATH:/usr/local/bin/appium-doctor
-          appium-doctor
-          echo "Appium doctor installed and executed"
+          echo "Running Appium doctor"
+          appium driver doctor uiautomator2
+          echo "Appium doctor executed"
 
     - task: CmdLine@2
       displayName: 'Start Appium server'
       inputs:
         script: |
-          appium --allow-insecure chromedriver_autodownload --base-path /wd/hub &
+          appium --allow-insecure uiautomator2:chromedriver_autodownload &
           echo "Appium server started"
       condition: and(succeeded(), eq(variables['isRemote'], 'true'))
           
@@ -203,7 +204,6 @@ stages:
         target: '$(Build.SourceVersion)'
         tagSource: 'userSpecifiedTag'
         tag: 'v$(GitVersion_SemVer)'
-        title: 'v$(GitVersion_SemVer)'
         isPreRelease: contains(variables['GitVersion_SemVer'], '-')
         changeLogCompareToRelease: 'lastFullRelease'
         changeLogType: 'commitBased'

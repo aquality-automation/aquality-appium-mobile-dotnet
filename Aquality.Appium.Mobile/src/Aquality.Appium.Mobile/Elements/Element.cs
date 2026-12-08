@@ -47,5 +47,23 @@ namespace Aquality.Appium.Mobile.Elements
         {
             return (AppiumElement) base.GetElement(timeout);
         }
+
+        /// <summary>
+        /// Gets the value of the specified attribute, using the GetAttribute or GetProperty method of AppiumElement.
+        /// </summary>
+        /// <param name="attr">The attribute(property) name.</param>
+        /// <returns>The attribute(property) value.</returns>
+        public override string GetAttribute(string attr)
+        {
+            LogElementAction("loc.el.getattr", attr);
+            string text = DoWithRetry(() =>
+            {
+                var element = GetElement();
+                var attribute = element.GetAttribute(attr);
+                return attribute ?? element.GetProperty(attr);
+            });
+            LogElementAction("loc.el.attr.value", attr, text);
+            return text;
+        }
     }
 }

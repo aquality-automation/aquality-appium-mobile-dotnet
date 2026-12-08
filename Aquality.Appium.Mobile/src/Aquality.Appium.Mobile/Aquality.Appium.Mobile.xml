@@ -370,6 +370,13 @@
             <exception cref="T:OpenQA.Selenium.NoSuchElementException">Thrown if element was not found.</exception>
             <exception cref="T:System.ComponentModel.InvalidEnumArgumentException">Thrown if incorrect swipe direction was provided.</exception>
         </member>
+        <member name="M:Aquality.Appium.Mobile.Elements.Element.GetAttribute(System.String)">
+            <summary>
+            Gets the value of the specified attribute, using the GetAttribute or GetProperty method of AppiumElement.
+            </summary>
+            <param name="attr">The attribute(property) name.</param>
+            <returns>The attribute(property) value.</returns>
+        </member>
         <member name="M:Aquality.Appium.Mobile.Elements.Interfaces.ICheckBox.Check">
             <summary>
             Set true.

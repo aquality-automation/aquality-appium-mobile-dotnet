@@ -1,7 +1,7 @@
 {
   "platformName": "android",
   "isRemote": true,
-  "remoteConnectionUrl": "http://127.0.0.1:4723/wd/hub",
+  "remoteConnectionUrl": "http://127.0.0.1:4723",
 
   "driverSettings": {
     "android": {
@@ -11,6 +11,7 @@
         "platformName": "Android",
         "automationName": "UIAutomator2",
         "uiautomator2ServerInstallTimeout": 30000,
+        "uiautomator2ServerLaunchTimeout": 60000,
         "adbExecTimeout": 45000,
         "eventTimings": true
       }
